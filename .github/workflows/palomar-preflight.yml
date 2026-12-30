@@ -1,0 +1,32 @@
+name: Palomar Preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: GitHub repository (owner/repo)
+        required: false
+        type: string
+      commit:
+        description: Commit SHA to verify
+        required: false
+        type: string
+      pipeline_commit:
+        description: Pipeline commit SHA
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    uses: palomar-registry/palomar-pipeline/.github/workflows/preflight.yml@main
+    with:
+      repository: ${{ inputs.repository || github.repository }}
+      commit: ${{ inputs.commit || github.sha }}
+      pipeline_commit: ${{ inputs.pipeline_commit || 'main' }}
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"allow_sorry_in_challenge":true,"enable_nanoda":false}'
